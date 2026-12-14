@@ -1,0 +1,281 @@
+[
+  {
+    "id": "m4-is-a",
+    "type": "multiple-choice",
+    "version": 1,
+    "prompt": "Which pair is a good fit for **inheritance**?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`Car` inherits from `Engine`",
+        "explanation": "A car *has an* engine: that is composition."
+      },
+      {
+        "id": "b",
+        "text": "`Faculty` inherits from `Person`",
+        "explanation": "Right: a faculty member *is a* person."
+      },
+      {
+        "id": "c",
+        "text": "`Student` inherits from `Address`",
+        "explanation": "A student *has an* address."
+      },
+      {
+        "id": "d",
+        "text": "`Book` inherits from `Page`",
+        "explanation": "A book *has* pages."
+      }
+    ],
+    "correct_option": "b",
+    "hints": [
+      "Ask: is the child a kind of the parent?"
+    ],
+    "title": "Is a, or has a?"
+  },
+  {
+    "id": "m4-fill-super",
+    "type": "fill-blanks",
+    "version": 1,
+    "prompt": "Complete the child class so the parent sets up `name`, and the child adds `department`.",
+    "template": "class Faculty({{parent}}):\n    def __init__(self, name, department):\n        {{sup}}().__init__(name)\n        self.department = department",
+    "blanks": [
+      {
+        "id": "parent",
+        "accepted": [
+          "Person"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "sup",
+        "accepted": [
+          "super"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "The parent class goes in brackets after the child's name."
+    ],
+    "title": "Fill in: super()"
+  },
+  {
+    "id": "m4-predict-override",
+    "type": "predict-output",
+    "version": 1,
+    "prompt": "What does this program print? Write each line on its own line.",
+    "language": "python",
+    "code": "class Person:\n    def introduce(self):\n        return \"I am a person\"\n\nclass Student(Person):\n    def introduce(self):\n        return \"I am a student\"\n\nclass Guest(Person):\n    pass\n\nprint(Student().introduce())\nprint(Guest().introduce())",
+    "expected_output": "I am a student\nI am a person",
+    "hints": [
+      "`Student` overrides `introduce`; `Guest` does not, so it uses the parent's."
+    ],
+    "title": "Predict: overriding"
+  },
+  {
+    "id": "m4-predict-isinstance",
+    "type": "predict-output",
+    "version": 1,
+    "prompt": "What does this program print? Write each value on its own line.",
+    "language": "python",
+    "code": "class Person:\n    pass\n\nclass Student(Person):\n    pass\n\ns = Student()\nprint(isinstance(s, Student))\nprint(isinstance(s, Person))\nprint(isinstance(Person(), Student))",
+    "expected_output": "True\nTrue\nFalse",
+    "hints": [
+      "A student is a person, but a person is not necessarily a student."
+    ],
+    "title": "Predict: isinstance"
+  },
+  {
+    "id": "m4-fix-super",
+    "type": "debugging",
+    "version": 1,
+    "prompt": "`Student` forgot to let `Person` set up the name, so the program crashes. Fix the `Student` class so it prints `Asha has 3 marks`.",
+    "language": "python",
+    "starter_code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Student(Person):\n    def __init__(self, name, marks):\n        self.marks = marks\n\n\ns = Student(\"Asha\", [80, 90, 70])\nprint(f\"{s.name} has {len(s.marks)} marks\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints the summary",
+        "stdin": "",
+        "expected": {
+          "stdout": "Asha has 3 marks\n"
+        },
+        "compare": "trimmed"
+      }
+    ],
+    "hints": [
+      "Call the parent's `__init__` first: `super().__init__(name)`."
+    ],
+    "title": "Debug: a missing super()"
+  },
+  {
+    "id": "m4-match-relations",
+    "type": "matching",
+    "version": 1,
+    "prompt": "Match each pair to the right way of modelling it.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "A `Square` and a `Shape`"
+      },
+      {
+        "id": "l2",
+        "text": "A `Student` and an `Address`"
+      },
+      {
+        "id": "l3",
+        "text": "A `Shape` whose `area` every child must define"
+      },
+      {
+        "id": "l4",
+        "text": "One `introduce()` call working for every kind of person"
+      }
+    ],
+    "right": [
+      {
+        "id": "r2",
+        "text": "composition (has a)"
+      },
+      {
+        "id": "r3",
+        "text": "abstract class"
+      },
+      {
+        "id": "r4",
+        "text": "polymorphism"
+      },
+      {
+        "id": "r1",
+        "text": "inheritance (is a)"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ],
+    "title": "Choosing the right tool"
+  },
+  {
+    "id": "m4-people",
+    "type": "code-editor",
+    "version": 1,
+    "prompt": "**Project: `Person`, `Student` and `Faculty`.**\n\n1. `Person` stores `name` and has a method `describe()` that returns `\"Asha\"` style text: just the name.\n2. `Student(Person)` also stores `marks` (a list). Its `describe()` returns, for example, `\"Asha, student, average 85.0\"`.\n3. `Faculty(Person)` also stores `department`. Its `describe()` returns, for example, `\"Rao, faculty, Computer Science\"`.\n4. Both child classes must use `super().__init__(name)`.\n\nThe starter code builds a list of people and prints `describe()` for each. Your output should be:\n\n```\nAsha, student, average 85.0\nRao, faculty, Computer Science\nMeena\n```",
+    "language": "python",
+    "starter_code": "class Person:\n    pass\n\n\nclass Student(Person):\n    pass\n\n\nclass Faculty(Person):\n    pass\n\n\npeople = [\n    Student(\"Asha\", [80, 90]),\n    Faculty(\"Rao\", \"Computer Science\"),\n    Person(\"Meena\"),\n]\nfor p in people:\n    print(p.describe())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Describes everyone",
+        "stdin": "",
+        "expected": {
+          "stdout": "Asha, student, average 85.0\nRao, faculty, Computer Science\nMeena\n"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Children are people",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert isinstance(Student(\"A\", [1]), Person)\nassert isinstance(Faculty(\"B\", \"X\"), Person)"
+      },
+      {
+        "id": "t3",
+        "name": "Each class stores its data",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "s = Student(\"Zoe\", [60, 70])\nassert s.name == \"Zoe\" and s.marks == [60, 70]\nf = Faculty(\"Lee\", \"Maths\")\nassert f.name == \"Lee\" and f.department == \"Maths\"\nassert Person(\"Kim\").describe() == \"Kim\""
+      }
+    ],
+    "hints": [
+      "Write `Person` first: `__init__(self, name)` and `describe(self)` returning `self.name`.",
+      "In `Student.__init__(self, name, marks)`, call `super().__init__(name)` and then store `marks`.",
+      "Student average: `sum(self.marks) / len(self.marks)`, shown with `:.1f`."
+    ],
+    "title": "Project: Person, Student and Faculty"
+  },
+  {
+    "id": "m4-abstract",
+    "type": "multi-select",
+    "version": 1,
+    "prompt": "Which statements about an abstract class `Shape(ABC)` with an `@abstractmethod area` are true? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`Shape()` cannot be created directly"
+      },
+      {
+        "id": "b",
+        "text": "A child class must define `area` before it can be created"
+      },
+      {
+        "id": "c",
+        "text": "Abstract classes make code run faster",
+        "explanation": "They catch mistakes early; they do not change speed."
+      },
+      {
+        "id": "d",
+        "text": "`ABC` and `abstractmethod` come from the `abc` module"
+      }
+    ],
+    "correct_options": [
+      "a",
+      "b",
+      "d"
+    ],
+    "title": "Abstract classes"
+  },
+  {
+    "id": "m4-composition",
+    "type": "code-editor",
+    "version": 1,
+    "prompt": "Use **composition**: give `Student` an `address` attribute that holds an `Address` object. The program should print `Asha lives in Coimbatore`.",
+    "language": "python",
+    "starter_code": "class Address:\n    def __init__(self, city):\n        self.city = city\n\n\nclass Student:\n    def __init__(self, name, address):\n        self.name = name\n        # store the address object here\n\n\ns = Student(\"Asha\", Address(\"Coimbatore\"))\nprint(f\"{s.name} lives in {s.address.city}\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints the city",
+        "stdin": "",
+        "expected": {
+          "stdout": "Asha lives in Coimbatore\n"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "The address is an Address object",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "t = Student(\"Ravi\", Address(\"Chennai\"))\nassert isinstance(t.address, Address)\nassert t.address.city == \"Chennai\""
+      }
+    ],
+    "hints": [
+      "One line: `self.address = address`."
+    ],
+    "title": "Composition: has a"
+  }
+]

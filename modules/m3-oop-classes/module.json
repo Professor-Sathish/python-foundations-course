@@ -1,0 +1,28 @@
+{
+  "id": "m3-oop-classes",
+  "title": "OOP I: classes and objects",
+  "description": "Why classes help, class versus object, __init__ and self, attributes and methods, and __str__, with a Student class project.",
+  "order": 3,
+  "estimated_minutes": 60,
+  "xp_reward": 100,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Explain the difference between a class and an object",
+    "Write __init__ to set up attributes through self",
+    "Add methods that use an object's data",
+    "Control printing with __str__",
+    "Use class attributes and properties"
+  ],
+  "prerequisites": [
+    "m2-data-structures"
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m3-student-class"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "m1-basics",
+  "title": "Python basics: the five building blocks",
+  "description": "Variables and data types, input and output, conditionals, loops and functions, with a grade calculator project.",
+  "order": 1,
+  "estimated_minutes": 75,
+  "xp_reward": 100,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Store values in variables and name their data types",
+    "Print results and read input, converting text to numbers",
+    "Make decisions with if, elif and else",
+    "Repeat work with for and while loops, and use break and continue",
+    "Write functions with parameters and return values"
+  ],
+  "prerequisites": [],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m1-grade-calculator"
+    ]
+  }
+}

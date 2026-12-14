@@ -1,0 +1,390 @@
+[
+  {
+    "id": "m1-type-of-text",
+    "type": "multiple-choice",
+    "version": 1,
+    "prompt": "A user types `42` into `input()`. What is the **type** of the value `input()` gives back?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`int`",
+        "explanation": "No: `input()` never converts for you."
+      },
+      {
+        "id": "b",
+        "text": "`str`",
+        "explanation": "Right: `input()` always returns text. Use `int()` to convert it."
+      },
+      {
+        "id": "c",
+        "text": "`float`"
+      },
+      {
+        "id": "d",
+        "text": "`bool`"
+      }
+    ],
+    "correct_option": "b",
+    "hints": [
+      "Think about what the keyboard produces: characters."
+    ],
+    "title": "What input gives you"
+  },
+  {
+    "id": "m1-match-types",
+    "type": "matching",
+    "version": 1,
+    "prompt": "Match each value to its data type.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "`19`"
+      },
+      {
+        "id": "l2",
+        "text": "`1.62`"
+      },
+      {
+        "id": "l3",
+        "text": "`\"Asha\"`"
+      },
+      {
+        "id": "l4",
+        "text": "`True`"
+      }
+    ],
+    "right": [
+      {
+        "id": "r2",
+        "text": "`float`"
+      },
+      {
+        "id": "r3",
+        "text": "`str`"
+      },
+      {
+        "id": "r4",
+        "text": "`bool`"
+      },
+      {
+        "id": "r1",
+        "text": "`int`"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ],
+    "hints": [
+      "Quotes make a value text, whatever is inside them."
+    ],
+    "title": "Values and types"
+  },
+  {
+    "id": "m1-valid-names",
+    "type": "multi-select",
+    "version": 1,
+    "prompt": "Which of these are **valid** variable names in Python? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`total_marks`"
+      },
+      {
+        "id": "b",
+        "text": "`1st_mark`",
+        "explanation": "Names cannot start with a digit."
+      },
+      {
+        "id": "c",
+        "text": "`studentName`"
+      },
+      {
+        "id": "d",
+        "text": "`total marks`",
+        "explanation": "Names cannot contain spaces."
+      },
+      {
+        "id": "e",
+        "text": "`_count`"
+      }
+    ],
+    "correct_options": [
+      "a",
+      "c",
+      "e"
+    ],
+    "hints": [
+      "Letters, digits and underscores only, and no digit at the start."
+    ],
+    "title": "Naming rules"
+  },
+  {
+    "id": "m1-predict-fstring",
+    "type": "predict-output",
+    "version": 1,
+    "prompt": "What does this program print?",
+    "language": "python",
+    "code": "name = \"Ravi\"\nmarks = 7 + 8\nprint(f\"{name} scored {marks}\")",
+    "expected_output": "Ravi scored 15",
+    "hints": [
+      "The f-string replaces `{name}` and `{marks}` with their values."
+    ],
+    "title": "Predict: f-strings"
+  },
+  {
+    "id": "m1-fill-if",
+    "type": "fill-blanks",
+    "version": 1,
+    "prompt": "Complete the program so it prints `Pass` for marks of 40 or more, and `Fail` otherwise.",
+    "template": "marks = 55\n{{kw1}} marks {{op}} 40:\n    print(\"Pass\")\n{{kw2}}:\n    print(\"Fail\")",
+    "blanks": [
+      {
+        "id": "kw1",
+        "accepted": [
+          "if"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "op",
+        "accepted": [
+          ">="
+        ]
+      },
+      {
+        "id": "kw2",
+        "accepted": [
+          "else"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "The condition should be true for exactly 40 too.",
+      "Python keywords are lowercase."
+    ],
+    "title": "Fill in: if and else"
+  },
+  {
+    "id": "m1-predict-loop",
+    "type": "predict-output",
+    "version": 1,
+    "prompt": "What does this program print?",
+    "language": "python",
+    "code": "total = 0\nfor n in range(1, 5):\n    total = total + n\nprint(total)",
+    "expected_output": "10",
+    "hints": [
+      "`range(1, 5)` gives 1, 2, 3 and 4: it stops before 5."
+    ],
+    "title": "Predict: a loop total",
+    "explanation": "1 + 2 + 3 + 4 = 10. The loop never reaches 5."
+  },
+  {
+    "id": "m1-order-countdown",
+    "type": "ordering",
+    "version": 1,
+    "prompt": "Put the lines in order to make a program that prints 3, 2, 1 and then `Go!`.",
+    "items": [
+      {
+        "id": "i1",
+        "text": "count = 3"
+      },
+      {
+        "id": "i2",
+        "text": "while count > 0:"
+      },
+      {
+        "id": "i3",
+        "text": "    print(count)"
+      },
+      {
+        "id": "i4",
+        "text": "    count = count - 1"
+      },
+      {
+        "id": "i5",
+        "text": "print(\"Go!\")"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ],
+    "hints": [
+      "The variable must exist before the loop checks it.",
+      "`Go!` is printed once, after the loop."
+    ],
+    "title": "Order: a countdown"
+  },
+  {
+    "id": "m1-fix-colon",
+    "type": "debugging",
+    "version": 1,
+    "prompt": "This program should print `Adult` because the age is 20, but it has **two** mistakes. Fix them and run the tests.",
+    "language": "python",
+    "starter_code": "age = 20\nif age >= 18\nprint(\"Adult\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints Adult",
+        "stdin": "",
+        "expected": {
+          "stdout": "Adult\n"
+        },
+        "compare": "trimmed"
+      }
+    ],
+    "hints": [
+      "Look at the end of the `if` line.",
+      "The line inside the `if` must be indented."
+    ],
+    "title": "Debug: a broken if"
+  },
+  {
+    "id": "m1-square-function",
+    "type": "code-editor",
+    "version": 1,
+    "prompt": "Write a function `square(n)` that **returns** `n` multiplied by itself. Then print `square(7)`.\n\nExpected output:\n\n```\n49\n```",
+    "language": "python",
+    "starter_code": "def square(n):\n    # return n multiplied by itself\n    pass\n\nprint(square(7))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints 49",
+        "stdin": "",
+        "expected": {
+          "stdout": "49\n"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Works for other numbers",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert square(3) == 9\nassert square(0) == 0\nassert square(-4) == 16"
+      }
+    ],
+    "hints": [
+      "Use `return n * n`.",
+      "`print` shows a value; `return` hands it back to the caller. The function must return."
+    ],
+    "title": "Write a function: square"
+  },
+  {
+    "id": "m1-grade-calculator",
+    "type": "code-editor",
+    "version": 1,
+    "prompt": "**Project: grade calculator.** Read the marks of **five subjects** (one per line, whole numbers from 0 to 100) and print the average and the grade.\n\n1. Write a function `grade(average)` that returns:\n   - `\"A\"` for 90 or more\n   - `\"B\"` for 75 or more\n   - `\"C\"` for 60 or more\n   - `\"D\"` for 40 or more\n   - `\"F\"` below 40\n2. Use a `for` loop to read the five marks with `input()` and add them up.\n3. Print exactly two lines in this format (here for marks 80, 75, 90, 66 and 81):\n\n```\nAverage: 78.4\nGrade: B\n```\n\nYou may show a message inside `input()`, such as `input(\"Mark: \")`. The tests ignore it.",
+    "language": "python",
+    "starter_code": "def grade(average):\n    # return \"A\", \"B\", \"C\", \"D\" or \"F\"\n    pass\n\n\ntotal = 0\n# read five marks with a for loop and add them to total\n\naverage = total / 5\nprint(\"Average:\", average)\nprint(\"Grade:\", grade(average))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Marks 80, 75, 90, 66, 81",
+        "stdin": "80\n75\n90\n66\n81\n",
+        "expected": {
+          "stdout": "[\\s\\S]*Average: 78\\.4\\s*\\n[\\s\\S]*Grade: B\\s*"
+        },
+        "compare": "regex"
+      },
+      {
+        "id": "t2",
+        "name": "All full marks",
+        "stdin": "100\n100\n100\n100\n100\n",
+        "expected": {
+          "stdout": "[\\s\\S]*Average: 100\\.0\\s*\\n[\\s\\S]*Grade: A\\s*"
+        },
+        "compare": "regex"
+      },
+      {
+        "id": "t3",
+        "name": "Grade boundaries",
+        "visible": false,
+        "stdin": "50\n50\n50\n50\n50\n",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert grade(90) == \"A\"\nassert grade(89.9) == \"B\"\nassert grade(75) == \"B\"\nassert grade(60) == \"C\"\nassert grade(40) == \"D\"\nassert grade(39.9) == \"F\""
+      },
+      {
+        "id": "t4",
+        "name": "A failing average",
+        "visible": false,
+        "stdin": "10\n20\n30\n40\n50\n",
+        "expected": {
+          "stdout": "[\\s\\S]*Average: 30\\.0\\s*\\n[\\s\\S]*Grade: F\\s*"
+        },
+        "compare": "regex"
+      }
+    ],
+    "hints": [
+      "Check the highest grade first: `if average >= 90:` then `elif average >= 75:` and so on.",
+      "Inside the loop: `mark = int(input())` then `total = total + mark`.",
+      "`range(5)` repeats the loop five times."
+    ],
+    "title": "Project: grade calculator"
+  },
+  {
+    "id": "m1-predict-break",
+    "type": "predict-output",
+    "version": 1,
+    "prompt": "What does this program print? Write each number on its own line.",
+    "language": "python",
+    "code": "for n in range(1, 10):\n    if n == 6:\n        break\n    if n % 2 == 0:\n        continue\n    print(n)",
+    "expected_output": "1\n3\n5",
+    "hints": [
+      "`continue` skips even numbers.",
+      "`break` stops the loop completely when `n` is 6."
+    ],
+    "title": "Predict: break and continue"
+  },
+  {
+    "id": "m1-venv",
+    "type": "multiple-choice",
+    "version": 1,
+    "prompt": "What is a **virtual environment** for?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Running Python code faster"
+      },
+      {
+        "id": "b",
+        "text": "Keeping each project's installed packages separate",
+        "explanation": "Right: each project gets its own private set of packages."
+      },
+      {
+        "id": "c",
+        "text": "Writing Python without a computer"
+      },
+      {
+        "id": "d",
+        "text": "Checking code for mistakes"
+      }
+    ],
+    "correct_option": "b",
+    "title": "Virtual environments"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "id": "m2-data-structures",
+  "title": "Data structures in Python",
+  "description": "Lists, tuples, sets and dictionaries: creating, indexing, methods, loops, and when to use which, with a marks manager project.",
+  "order": 2,
+  "estimated_minutes": 75,
+  "xp_reward": 100,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Create and index lists and tuples, and use common list methods",
+    "Use sets for unique items and dictionaries for key-value lookups",
+    "Loop over every kind of collection",
+    "Choose the right structure for a problem",
+    "Slice sequences and write list comprehensions"
+  ],
+  "prerequisites": [
+    "m1-basics"
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m2-marks-manager"
+    ]
+  }
+}

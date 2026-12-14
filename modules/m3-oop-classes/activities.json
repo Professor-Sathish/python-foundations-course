@@ -1,0 +1,255 @@
+[
+  {
+    "id": "m3-class-vs-object",
+    "type": "multiple-choice",
+    "version": 1,
+    "prompt": "Which statement is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A class is one specific student, like Asha",
+        "explanation": "That is an object."
+      },
+      {
+        "id": "b",
+        "text": "A class is a blueprint; an object is one thing built from it",
+        "explanation": "Right."
+      },
+      {
+        "id": "c",
+        "text": "Objects and classes are the same thing"
+      },
+      {
+        "id": "d",
+        "text": "A program can only create one object from each class",
+        "explanation": "You can create as many objects as you need."
+      }
+    ],
+    "correct_option": "b",
+    "title": "Class or object?"
+  },
+  {
+    "id": "m3-match-terms",
+    "type": "matching",
+    "version": 1,
+    "prompt": "Match each term to its meaning.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "`__init__`"
+      },
+      {
+        "id": "l2",
+        "text": "`self`"
+      },
+      {
+        "id": "l3",
+        "text": "attribute"
+      },
+      {
+        "id": "l4",
+        "text": "method"
+      }
+    ],
+    "right": [
+      {
+        "id": "r2",
+        "text": "the object a method is working on"
+      },
+      {
+        "id": "r3",
+        "text": "data stored in an object"
+      },
+      {
+        "id": "r4",
+        "text": "a function defined inside a class"
+      },
+      {
+        "id": "r1",
+        "text": "runs automatically when an object is created"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ],
+    "title": "OOP words"
+  },
+  {
+    "id": "m3-fill-init",
+    "type": "fill-blanks",
+    "version": 1,
+    "prompt": "Complete the class so every `Book` stores its `title` and `pages`.",
+    "template": "class Book:\n    def {{init}}(self, title, pages):\n        {{s1}}.title = title\n        self.pages = {{pages}}",
+    "blanks": [
+      {
+        "id": "init",
+        "accepted": [
+          "__init__"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "s1",
+        "accepted": [
+          "self"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "pages",
+        "accepted": [
+          "pages"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "The set-up method has two underscores on each side.",
+      "Data is stored on the object through `self`."
+    ],
+    "title": "Fill in: __init__"
+  },
+  {
+    "id": "m3-predict-str",
+    "type": "predict-output",
+    "version": 1,
+    "prompt": "What does this program print?",
+    "language": "python",
+    "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return \"Pet: \" + self.name\n\nprint(Pet(\"Milo\"))",
+    "expected_output": "Pet: Milo",
+    "hints": [
+      "`print` uses the string returned by `__str__`."
+    ],
+    "title": "Predict: __str__"
+  },
+  {
+    "id": "m3-fix-self",
+    "type": "debugging",
+    "version": 1,
+    "prompt": "This class has a mistake in its `area` method, so the program crashes. Fix it so it prints `12`.",
+    "language": "python",
+    "starter_code": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area():\n        return width * height\n\n\nprint(Rectangle(3, 4).area())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints 12",
+        "stdin": "",
+        "expected": {
+          "stdout": "12\n"
+        },
+        "compare": "trimmed"
+      }
+    ],
+    "hints": [
+      "Every method needs `self` as its first parameter.",
+      "Inside a method, use `self.width`, not just `width`."
+    ],
+    "title": "Debug: forgetting self"
+  },
+  {
+    "id": "m3-predict-class-attr",
+    "type": "predict-output",
+    "version": 1,
+    "prompt": "What does this program print?",
+    "language": "python",
+    "code": "class Counter:\n    total = 0\n\n    def __init__(self):\n        Counter.total = Counter.total + 1\n\na = Counter()\nb = Counter()\nc = Counter()\nprint(Counter.total)",
+    "expected_output": "3",
+    "hints": [
+      "`total` belongs to the class, so all objects share it."
+    ],
+    "title": "Predict: a class attribute"
+  },
+  {
+    "id": "m3-student-class",
+    "type": "code-editor",
+    "version": 1,
+    "prompt": "**Project: a `Student` class.**\n\n1. Write a class `Student` whose `__init__` takes `name` and `marks` (a list) and stores both.\n2. Add a method `average()` that returns the average of the marks.\n3. Add `__str__` so that printing a student shows, for example, `Asha (average 84.0)`. Use `f\"{self.name} (average {self.average():.1f})\"`.\n4. The starter code has a list of records. Create a `Student` object from each record, store them in a list called `students`, and print each one:\n\n```\nAsha (average 84.0)\nRavi (average 65.0)\nMeena (average 91.0)\n```",
+    "language": "python",
+    "starter_code": "records = [(\"Asha\", [80, 90, 82]), (\"Ravi\", [70, 60, 65]), (\"Meena\", [95, 85, 93])]\n\n\nclass Student:\n    pass\n\n\nstudents = []\n# create a Student for each record, add it to students, then print each student\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints each student",
+        "stdin": "",
+        "expected": {
+          "stdout": "Asha (average 84.0)\nRavi (average 65.0)\nMeena (average 91.0)\n"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Stores name and marks",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "s = Student(\"Zoe\", [50, 70])\nassert s.name == \"Zoe\"\nassert s.marks == [50, 70]\nassert s.average() == 60"
+      },
+      {
+        "id": "t3",
+        "name": "Builds the list of objects",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert len(students) == 3\nassert all(isinstance(s, Student) for s in students)\nassert str(students[2]) == \"Meena (average 91.0)\""
+      }
+    ],
+    "hints": [
+      "Start with `def __init__(self, name, marks):` and store `self.name` and `self.marks`.",
+      "`average` is `sum(self.marks) / len(self.marks)`.",
+      "`for name, marks in records:` then `students.append(Student(name, marks))`."
+    ],
+    "title": "Project: a Student class"
+  },
+  {
+    "id": "m3-property",
+    "type": "code-editor",
+    "version": 1,
+    "prompt": "Add a **property** `area` to the `Circle` class so that `c.area` (no brackets) gives `3.14 * radius * radius`. The program should print `78.5`.",
+    "language": "python",
+    "starter_code": "class Circle:\n    def __init__(self, radius):\n        self.radius = radius\n\n    # add the area property here\n\n\nc = Circle(5)\nprint(c.area)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints 78.5",
+        "stdin": "",
+        "expected": {
+          "stdout": "78.5\n"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Updates when the radius changes",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c2 = Circle(1)\nc2.radius = 10\nassert abs(c2.area - 314.0) < 1e-9"
+      }
+    ],
+    "hints": [
+      "Put `@property` on the line above `def area(self):`."
+    ],
+    "title": "Write a property"
+  }
+]

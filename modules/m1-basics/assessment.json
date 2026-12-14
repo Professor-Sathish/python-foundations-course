@@ -1,0 +1,41 @@
+{
+  "id": "m1-check",
+  "title": "Python basics checkpoint",
+  "description": "Check the five building blocks before moving on.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 25,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m1-type-of-text",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m1-valid-names",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "m1-predict-loop",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m1-fill-if",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "m1-predict-break",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "m1-square-function",
+      "points": 20,
+      "required": true
+    }
+  ]
+}

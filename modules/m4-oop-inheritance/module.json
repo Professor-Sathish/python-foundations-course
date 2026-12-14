@@ -1,0 +1,28 @@
+{
+  "id": "m4-oop-inheritance",
+  "title": "OOP II: inheritance",
+  "description": "Inheritance, method overriding, super() and polymorphism, with Person, Student and Faculty classes; then abstract classes and composition.",
+  "order": 4,
+  "estimated_minutes": 60,
+  "xp_reward": 100,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Create child classes that inherit from a parent",
+    "Extend a parent's set-up with super().__init__",
+    "Override methods and use polymorphism",
+    "Enforce required methods with abstract classes",
+    "Choose between inheritance (is a) and composition (has a)"
+  ],
+  "prerequisites": [
+    "m3-oop-classes"
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m4-people"
+    ]
+  }
+}

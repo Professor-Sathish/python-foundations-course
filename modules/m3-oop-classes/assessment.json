@@ -1,0 +1,36 @@
+{
+  "id": "m3-check",
+  "title": "Classes and objects checkpoint",
+  "description": "Check classes, objects, attributes and methods.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 25,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m3-class-vs-object",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m3-fill-init",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m3-predict-str",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "m3-predict-class-attr",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "m3-fix-self",
+      "points": 20,
+      "required": true
+    }
+  ]
+}
