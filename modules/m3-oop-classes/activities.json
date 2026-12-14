@@ -251,5 +251,54 @@
       "Put `@property` on the line above `def area(self):`."
     ],
     "title": "Write a property"
+  },
+  {
+    "id": "m3-report-step3",
+    "type": "project-step",
+    "version": 1,
+    "title": "Class Report, step 3: a Student class",
+    "prompt": "Move each student into an object. This step adds `student.py`.\n\n1. Finish the `Student` class in `student.py`: `__init__` stores `name` and `marks`, `average()` returns the average, `grade()` returns the letter, and `__str__` returns text like `Asha: 85.0 B`.\n2. In `main.py`, add `from student import Student` at the top. Build a list called `students` with one `Student` per student, then `print(student)` for each, and print the top student as before.\n\nThe input and the output are the same as in step 2.",
+    "learn": "Files in a project can use each other. `from student import Student` in `main.py` loads the class from `student.py` in the same folder.\n\nInside a class, reach the object's own data through `self`: `self.marks`, `self.average()`.",
+    "project": "class-report",
+    "step": 3,
+    "files": {
+      "student.py": "# A Student keeps one student's name and marks together.\n\n\nclass Student:\n    def __init__(self, name, marks):\n        # store name and marks on self\n        pass\n\n    def average(self):\n        # return the average of self.marks\n        pass\n\n    def grade(self):\n        # return \"A\", \"B\", \"C\", \"D\" or \"F\" for this student's average\n        pass\n\n    def __str__(self):\n        # return text like \"Asha: 85.0 B\"\n        pass\n"
+    },
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Three students",
+        "stdin": "3\nAsha\n80\n90\n85\nRavi\n70\n61\n50\nMeena\n95\n92\n90\n",
+        "expected": {
+          "stdout": "[\\s\\S]*Asha: 85\\.0 B\\s*\\n[\\s\\S]*Ravi: 60\\.3 C\\s*\\n[\\s\\S]*Meena: 92\\.3 A\\s*\\n[\\s\\S]*Top: Meena\\s*"
+        },
+        "compare": "regex"
+      },
+      {
+        "id": "t2",
+        "name": "The Student class",
+        "visible": false,
+        "stdin": "1\nAsha\n80\n90\n85\n",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from student import Student\ns = Student(\"Ravi\", [70, 61, 50])\nassert s.name == \"Ravi\"\nassert s.marks == [70, 61, 50]\nassert abs(s.average() - 60.333) < 0.01\nassert s.grade() == \"C\"\nassert str(s) == \"Ravi: 60.3 C\""
+      },
+      {
+        "id": "t3",
+        "name": "A list of Student objects",
+        "visible": false,
+        "stdin": "3\nAsha\n80\n90\n85\nRavi\n70\n61\n50\nMeena\n95\n92\n90\n",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from student import Student\nassert len(students) == 3\nassert all(isinstance(s, Student) for s in students)\nassert [s.name for s in students] == [\"Asha\", \"Ravi\", \"Meena\"]"
+      }
+    ],
+    "hints": [
+      "`__str__` must **return** the text: `return f\"{self.name}: {self.average():.1f} {self.grade()}\"`.",
+      "`grade()` can work out `average = self.average()` and then use the same if / elif rules as before.",
+      "In `main.py`, `students.append(Student(name, student_marks))` adds one object to the list."
+    ]
   }
 ]

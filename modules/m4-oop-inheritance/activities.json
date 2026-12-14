@@ -277,5 +277,53 @@
       "One line: `self.address = address`."
     ],
     "title": "Composition: has a"
+  },
+  {
+    "id": "m4-report-step4",
+    "type": "project-step",
+    "version": 1,
+    "title": "Class Report, step 4: the class teacher",
+    "prompt": "Add the class teacher. This step adds `person.py` with a `Person` class and the start of a `Faculty` class.\n\n1. Finish `Faculty(Person)`: let `Person` store the name with `super().__init__(name)`, store `department`, and override `introduce()` to return text like `I am Prof. Rao from CSE`.\n2. Make `Student` a `Person` too: in `student.py`, add `from person import Person`, write `class Student(Person):`, and set the name with `super().__init__(name)`.\n3. The input now **starts with the teacher's name and department**, one per line, before the number of students. In `main.py`, create a `Faculty` and print `teacher.introduce()` first.\n\n```\nI am Prof. Rao from CSE\nAsha: 85.0 B\nRavi: 60.3 C\nMeena: 92.3 A\nTop: Meena\n```",
+    "learn": "A child class names its parent in brackets, `class Faculty(Person):`, and gets everything the parent has. Its own `__init__` calls `super().__init__(name)` so the parent still sets up the name.\n\nDefining `introduce()` again in `Faculty` **overrides** the parent's version for faculty objects only.",
+    "project": "class-report",
+    "step": 4,
+    "files": {
+      "person.py": "# Person holds what students and faculty share.\n\n\nclass Person:\n    def __init__(self, name):\n        self.name = name\n\n    def introduce(self):\n        return f\"I am {self.name}\"\n\n\nclass Faculty(Person):\n    def __init__(self, name, department):\n        # let Person store the name, then store the department\n        pass\n\n    def introduce(self):\n        # return text like \"I am Prof. Rao from CSE\"\n        pass\n"
+    },
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Teacher and three students",
+        "stdin": "Rao\nCSE\n3\nAsha\n80\n90\n85\nRavi\n70\n61\n50\nMeena\n95\n92\n90\n",
+        "expected": {
+          "stdout": "[\\s\\S]*I am Prof\\. Rao from CSE\\s*\\n[\\s\\S]*Asha: 85\\.0 B\\s*\\n[\\s\\S]*Ravi: 60\\.3 C\\s*\\n[\\s\\S]*Meena: 92\\.3 A\\s*\\n[\\s\\S]*Top: Meena\\s*"
+        },
+        "compare": "regex"
+      },
+      {
+        "id": "t2",
+        "name": "Another teacher",
+        "stdin": "Devi\nECE\n1\nAsha\n100\n100\n100\n",
+        "expected": {
+          "stdout": "[\\s\\S]*I am Prof\\. Devi from ECE\\s*\\n[\\s\\S]*Asha: 100\\.0 A\\s*\\n[\\s\\S]*Top: Asha\\s*"
+        },
+        "compare": "regex"
+      },
+      {
+        "id": "t3",
+        "name": "Person, Faculty and Student",
+        "visible": false,
+        "stdin": "Rao\nCSE\n1\nAsha\n80\n90\n85\n",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from person import Person, Faculty\nfrom student import Student\nassert issubclass(Faculty, Person)\nassert issubclass(Student, Person), \"Student should inherit from Person\"\nf = Faculty(\"Rao\", \"CSE\")\nassert f.name == \"Rao\" and f.department == \"CSE\"\nassert f.introduce() == \"I am Prof. Rao from CSE\"\ns = Student(\"Asha\", [80, 90, 85])\nassert s.name == \"Asha\"\nassert s.introduce() == \"I am Asha\"\nassert str(s) == \"Asha: 85.0 B\""
+      }
+    ],
+    "hints": [
+      "In `Faculty.__init__`: `super().__init__(name)` and then `self.department = department`.",
+      "In `student.py`, replace `self.name = name` with `super().__init__(name)`.",
+      "Read the teacher first: `teacher = Faculty(input(), input())`."
+    ]
   }
 ]

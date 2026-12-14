@@ -13,8 +13,65 @@
     "Enforce required methods with abstract classes",
     "Choose between inheritance (is a) and composition (has a)"
   ],
+  "skills": [
+    "inheritance",
+    "polymorphism"
+  ],
   "prerequisites": [
     "m3-oop-classes"
+  ],
+  "levels": [
+    {
+      "activity": "m4-is-a",
+      "learn": "learn/01-is-a.md",
+      "story": {
+        "title": "Students and faculty",
+        "scenario": "The office now wants faculty in the system too. Faculty and students both have names and introduce themselves, but only students have marks.\n\nWriting the shared parts twice would mean fixing every mistake twice.",
+        "task": "Choose the pair that is a good fit for inheritance."
+      }
+    },
+    {
+      "activity": "m4-fill-super",
+      "learn": "learn/02-super.md"
+    },
+    {
+      "activity": "m4-fix-super"
+    },
+    {
+      "activity": "m4-predict-override",
+      "learn": "learn/03-overriding.md"
+    },
+    {
+      "activity": "m4-predict-isinstance",
+      "learn": "learn/04-polymorphism-and-isinstance.md"
+    },
+    {
+      "activity": "m4-people",
+      "story": {
+        "title": "Person, Student and Faculty",
+        "scenario": "Build the family of classes the office needs: one Person class with what everyone shares, and a child class for each kind of person.",
+        "task": "Write Person, Student and Faculty, each with its own describe()."
+      }
+    },
+    {
+      "activity": "m4-report-step4",
+      "story": {
+        "title": "Class Report: the class teacher",
+        "scenario": "Ms. Lakshmi wants the report to open with the class teacher. A teacher is a person, and so is a student, so both can share one Person class.",
+        "task": "Add Faculty, make Student a Person, and print the teacher first."
+      }
+    },
+    {
+      "activity": "m4-abstract",
+      "learn": "learn/05-abstract-classes.md"
+    },
+    {
+      "activity": "m4-match-relations"
+    },
+    {
+      "activity": "m4-composition",
+      "learn": "learn/06-composition.md"
+    }
   ],
   "lesson_file": "lesson.md",
   "activities_file": "activities.json",

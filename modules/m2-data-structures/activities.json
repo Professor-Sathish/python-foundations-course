@@ -325,5 +325,60 @@
       "The shape is `[m for m in marks if ...]`."
     ],
     "title": "Write a comprehension"
+  },
+  {
+    "id": "m2-report-step2",
+    "type": "project-step",
+    "version": 1,
+    "title": "Class Report, step 2: the whole class",
+    "prompt": "Grow your report to a whole class. The input now starts with **how many students** there are. Then, for each student, comes their name and three marks, one per line.\n\n1. Keep the marks in a dictionary called `marks`: each name maps to a list of that student's three marks.\n2. Print one line per student, in the order they were typed, as in step 1.\n3. Last, print the student with the highest average: `Top: Meena`. If two are equal, name the first.\n\n```\nAsha: 85.0 B\nRavi: 60.3 C\nMeena: 92.3 A\nTop: Meena\n```",
+    "learn": "A **dictionary of lists** keeps each student's marks together:\n\n```python\nmarks = {}\nmarks[\"Asha\"] = [80, 90, 85]\n```\n\nA dictionary remembers the order its keys were added, so `for name, student_marks in marks.items():` gives the students back in the order you read them.",
+    "project": "class-report",
+    "step": 2,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Three students",
+        "stdin": "3\nAsha\n80\n90\n85\nRavi\n70\n61\n50\nMeena\n95\n92\n90\n",
+        "expected": {
+          "stdout": "[\\s\\S]*Asha: 85\\.0 B\\s*\\n[\\s\\S]*Ravi: 60\\.3 C\\s*\\n[\\s\\S]*Meena: 92\\.3 A\\s*\\n[\\s\\S]*Top: Meena\\s*"
+        },
+        "compare": "regex"
+      },
+      {
+        "id": "t2",
+        "name": "One student",
+        "stdin": "1\nAsha\n100\n100\n100\n",
+        "expected": {
+          "stdout": "[\\s\\S]*Asha: 100\\.0 A\\s*\\n[\\s\\S]*Top: Asha\\s*"
+        },
+        "compare": "regex"
+      },
+      {
+        "id": "t3",
+        "name": "Marks kept in a dictionary",
+        "visible": false,
+        "stdin": "3\nAsha\n80\n90\n85\nRavi\n70\n61\n50\nMeena\n95\n92\n90\n",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert isinstance(marks, dict), \"marks should be a dictionary\"\nassert marks[\"Asha\"] == [80, 90, 85]\nassert list(marks) == [\"Asha\", \"Ravi\", \"Meena\"]"
+      },
+      {
+        "id": "t4",
+        "name": "A tie names the first",
+        "visible": false,
+        "stdin": "2\nAsha\n80\n80\n80\nRavi\n80\n80\n80\n",
+        "expected": {
+          "stdout": "[\\s\\S]*Asha: 80\\.0 B\\s*\\n[\\s\\S]*Ravi: 80\\.0 B\\s*\\n[\\s\\S]*Top: Asha\\s*"
+        },
+        "compare": "regex"
+      }
+    ],
+    "hints": [
+      "Read the count first: `count = int(input())`, then loop `for i in range(count):`.",
+      "For each student: `name = input()`, then `marks[name] = []` and append three marks.",
+      "Keep the best average so far in a variable, and change it only when a new average is **greater**."
+    ]
   }
 ]

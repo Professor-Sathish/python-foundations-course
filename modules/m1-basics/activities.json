@@ -386,5 +386,63 @@
     ],
     "correct_option": "b",
     "title": "Virtual environments"
+  },
+  {
+    "id": "m1-report-step1",
+    "type": "project-step",
+    "version": 1,
+    "title": "Class Report, step 1: one student",
+    "prompt": "Start your Class Report in `main.py`. Read a student's **name**, then **three marks** (one per line). Print one line with the name, the average with one decimal place, and the grade.\n\nFor Asha with marks 80, 90 and 85:\n\n```\nAsha: 85.0 B\n```\n\nYou may show a message inside `input()`, such as `input(\"Name: \")`. The tests ignore it.",
+    "learn": "An f-string can round a number for display: `f\"{average:.1f}\"` shows one decimal place, so `85.333…` prints as `85.3`.\n\nUse the same grade rules as the grade calculator: **A** from 90, **B** from 75, **C** from 60, **D** from 40, otherwise **F**.",
+    "project": "class-report",
+    "step": 1,
+    "files": {
+      "main.py": "# Class Report\n# Step 1: one student's average and grade.\n\n\ndef grade(average):\n    # return \"A\", \"B\", \"C\", \"D\" or \"F\"\n    pass\n\n\nname = input()\ntotal = 0\n# read three marks with a for loop and add them to total\n\naverage = total / 3\n# print the name, the average with one decimal place, and the grade\n"
+    },
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Asha: 80, 90, 85",
+        "stdin": "Asha\n80\n90\n85\n",
+        "expected": {
+          "stdout": "[\\s\\S]*Asha: 85\\.0 B\\s*"
+        },
+        "compare": "regex"
+      },
+      {
+        "id": "t2",
+        "name": "Ravi: 70, 61, 50",
+        "stdin": "Ravi\n70\n61\n50\n",
+        "expected": {
+          "stdout": "[\\s\\S]*Ravi: 60\\.3 C\\s*"
+        },
+        "compare": "regex"
+      },
+      {
+        "id": "t3",
+        "name": "A top mark",
+        "visible": false,
+        "stdin": "Meena\n95\n92\n90\n",
+        "expected": {
+          "stdout": "[\\s\\S]*Meena: 92\\.3 A\\s*"
+        },
+        "compare": "regex"
+      },
+      {
+        "id": "t4",
+        "name": "Grade boundaries",
+        "visible": false,
+        "stdin": "Kavi\n50\n50\n50\n",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert grade(90) == \"A\"\nassert grade(89.9) == \"B\"\nassert grade(75) == \"B\"\nassert grade(60) == \"C\"\nassert grade(40) == \"D\"\nassert grade(39.9) == \"F\""
+      }
+    ],
+    "hints": [
+      "`for i in range(3):` repeats three times. Inside it: `total = total + int(input())`.",
+      "Check the highest grade first: `if average >= 90:` then `elif average >= 75:` and so on.",
+      "`print(f\"{name}: {average:.1f} {grade(average)}\")`"
+    ]
   }
 ]

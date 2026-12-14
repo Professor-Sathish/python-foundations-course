@@ -13,8 +13,75 @@
     "Choose the right structure for a problem",
     "Slice sequences and write list comprehensions"
   ],
+  "skills": [
+    "collections",
+    "choose-structure"
+  ],
   "prerequisites": [
     "m1-basics"
+  ],
+  "levels": [
+    {
+      "activity": "m2-match-structures",
+      "learn": "learn/01-four-structures.md",
+      "story": {
+        "title": "A whole class of marks",
+        "scenario": "One variable per mark was fine for one student. Ms. Lakshmi's class has sixty, and she wants to look marks up by name.",
+        "context": "Python's four built-in collections each fit a different job.",
+        "task": "Match each data structure to its description."
+      }
+    },
+    {
+      "activity": "m2-predict-index",
+      "learn": "learn/02-lists-and-indexing.md"
+    },
+    {
+      "activity": "m2-fill-methods",
+      "learn": "learn/03-list-methods.md"
+    },
+    {
+      "activity": "m2-count-passed",
+      "learn": "learn/04-looping-over-a-list.md"
+    },
+    {
+      "activity": "m2-fix-tuple",
+      "learn": "learn/05-tuples.md"
+    },
+    {
+      "activity": "m2-mutable"
+    },
+    {
+      "activity": "m2-which-unique",
+      "learn": "learn/06-sets.md"
+    },
+    {
+      "activity": "m2-predict-dict",
+      "learn": "learn/07-dictionaries.md"
+    },
+    {
+      "activity": "m2-marks-manager",
+      "learn": "learn/08-dictionary-of-lists.md",
+      "story": {
+        "title": "The marks manager",
+        "scenario": "Ms. Lakshmi keeps each student's marks under their name. She wants every average and the name of the topper.",
+        "task": "Write average() and topper() for a dictionary of lists."
+      }
+    },
+    {
+      "activity": "m2-report-step2",
+      "story": {
+        "title": "Class Report: the whole class",
+        "scenario": "Your report handles one student. Ms. Lakshmi types in her whole class and wants a line for each, plus the top student.",
+        "task": "Keep every student's marks in a dictionary and report on all of them."
+      }
+    },
+    {
+      "activity": "m2-predict-slice",
+      "learn": "learn/09-slices-and-comprehensions.md"
+    },
+    {
+      "activity": "m2-comprehension"
+    }
   ],
   "lesson_file": "lesson.md",
   "activities_file": "activities.json",

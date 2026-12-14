@@ -13,8 +13,63 @@
     "Control printing with __str__",
     "Use class attributes and properties"
   ],
+  "skills": [
+    "classes",
+    "methods"
+  ],
   "prerequisites": [
     "m2-data-structures"
+  ],
+  "levels": [
+    {
+      "activity": "m3-class-vs-object",
+      "learn": "learn/01-class-and-object.md",
+      "story": {
+        "title": "A student is more than a list",
+        "scenario": "Your report passes names and lists of marks around separately. Ms. Lakshmi asks for each student's grade in three different places, and the code is getting hard to follow.\n\nA class keeps a student's data and actions together.",
+        "task": "Pick the statement about classes and objects that is correct."
+      }
+    },
+    {
+      "activity": "m3-match-terms",
+      "learn": "learn/02-oop-words.md"
+    },
+    {
+      "activity": "m3-fill-init",
+      "learn": "learn/03-init-and-self.md"
+    },
+    {
+      "activity": "m3-predict-str",
+      "learn": "learn/04-str.md"
+    },
+    {
+      "activity": "m3-fix-self",
+      "learn": "learn/05-methods-and-self.md"
+    },
+    {
+      "activity": "m3-student-class",
+      "story": {
+        "title": "The Student class",
+        "scenario": "Ms. Lakshmi's records arrive as a list of names and marks. Turn each record into a Student object that can work out its own average.",
+        "task": "Write the Student class and build objects from the records."
+      }
+    },
+    {
+      "activity": "m3-report-step3",
+      "story": {
+        "title": "Class Report: students as objects",
+        "scenario": "Move your report's students into objects, in a file of their own. The output stays the same, but the code reads like the problem.",
+        "task": "Finish student.py and use Student objects in main.py."
+      }
+    },
+    {
+      "activity": "m3-predict-class-attr",
+      "learn": "learn/06-class-attributes.md"
+    },
+    {
+      "activity": "m3-property",
+      "learn": "learn/07-properties.md"
+    }
   ],
   "lesson_file": "lesson.md",
   "activities_file": "activities.json",

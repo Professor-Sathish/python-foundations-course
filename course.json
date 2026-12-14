@@ -4,7 +4,119 @@
   "description": "A first course in Python for complete beginners: the five building blocks, data structures, and object-oriented programming.",
   "subject": "Computer Science",
   "language": "en",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "kind": "modules",
+  "outcome": "Write, run and explain your own Class Report program in Python: it reads marks, keeps them in lists and dictionaries, and models students and teachers with classes and inheritance.",
+  "skills": [
+    {
+      "id": "variables",
+      "title": "I can store values in variables and name their types"
+    },
+    {
+      "id": "input-output",
+      "title": "I can read what the user types and print clear results"
+    },
+    {
+      "id": "decisions",
+      "title": "I can make decisions with if, elif and else"
+    },
+    {
+      "id": "loops",
+      "title": "I can repeat steps with for and while loops"
+    },
+    {
+      "id": "functions",
+      "title": "I can write a function that takes inputs and returns a value"
+    },
+    {
+      "id": "collections",
+      "title": "I can keep many values in a list, tuple, set or dictionary"
+    },
+    {
+      "id": "choose-structure",
+      "title": "I can choose the right data structure for a job"
+    },
+    {
+      "id": "classes",
+      "title": "I can write a class and create objects from it"
+    },
+    {
+      "id": "methods",
+      "title": "I can give objects methods and make them printable"
+    },
+    {
+      "id": "inheritance",
+      "title": "I can reuse a class with inheritance and super()"
+    },
+    {
+      "id": "polymorphism",
+      "title": "I can override a method so each class answers in its own way"
+    }
+  ],
+  "placement": {
+    "questions": [
+      {
+        "module": "m1-basics",
+        "activity": "m1-type-of-text"
+      },
+      {
+        "module": "m1-basics",
+        "activity": "m1-fill-if"
+      },
+      {
+        "module": "m1-basics",
+        "activity": "m1-predict-loop"
+      },
+      {
+        "module": "m1-basics",
+        "activity": "m1-predict-break"
+      },
+      {
+        "module": "m2-data-structures",
+        "activity": "m2-predict-index"
+      },
+      {
+        "module": "m2-data-structures",
+        "activity": "m2-predict-dict"
+      },
+      {
+        "module": "m2-data-structures",
+        "activity": "m2-which-unique"
+      },
+      {
+        "module": "m3-oop-classes",
+        "activity": "m3-class-vs-object"
+      },
+      {
+        "module": "m3-oop-classes",
+        "activity": "m3-fill-init"
+      },
+      {
+        "module": "m3-oop-classes",
+        "activity": "m3-predict-str"
+      },
+      {
+        "module": "m4-oop-inheritance",
+        "activity": "m4-fill-super"
+      },
+      {
+        "module": "m4-oop-inheritance",
+        "activity": "m4-predict-override"
+      },
+      {
+        "module": "m4-oop-inheritance",
+        "activity": "m4-predict-isinstance"
+      }
+    ]
+  },
+  "project": {
+    "id": "class-report",
+    "title": "Class Report",
+    "summary": "A program that reads a class teacher and each student's marks, then prints every student's average and grade and names the top student. You build it in four steps, one per module.",
+    "result": "With the class teacher Rao from CSE and three students:\n\n```text\nI am Prof. Rao from CSE\nAsha: 85.0 B\nRavi: 60.3 C\nMeena: 92.3 A\nTop: Meena\n```\n\nThe finished project has three files: `main.py` reads the input and prints the report, `student.py` holds the `Student` class, and `person.py` holds `Person` and `Faculty`.",
+    "language": "python",
+    "entry": "main.py"
+  },
   "modules": [
     {
       "id": "m1-basics",

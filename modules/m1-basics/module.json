@@ -13,7 +13,83 @@
     "Repeat work with for and while loops, and use break and continue",
     "Write functions with parameters and return values"
   ],
+  "skills": [
+    "variables",
+    "input-output",
+    "decisions",
+    "loops",
+    "functions"
+  ],
   "prerequisites": [],
+  "levels": [
+    {
+      "activity": "m1-match-types",
+      "learn": "learn/01-variables-and-types.md",
+      "story": {
+        "title": "Your first day",
+        "scenario": "You've joined the department office as a student helper. Ms. Lakshmi, the class coordinator, keeps every student's marks on paper and wants a program to do the sums.\n\nEvery program starts by naming the values it works with.",
+        "context": "Python treats 19 and \"19\" differently, so knowing a value's type tells you what you can do with it.",
+        "task": "Match each value to its data type."
+      }
+    },
+    {
+      "activity": "m1-valid-names",
+      "learn": "learn/02-naming.md"
+    },
+    {
+      "activity": "m1-predict-fstring",
+      "learn": "learn/03-print-and-fstrings.md"
+    },
+    {
+      "activity": "m1-type-of-text",
+      "learn": "learn/04-input.md"
+    },
+    {
+      "activity": "m1-fill-if",
+      "learn": "learn/05-if-elif-else.md"
+    },
+    {
+      "activity": "m1-fix-colon",
+      "learn": "learn/06-colons-and-indentation.md"
+    },
+    {
+      "activity": "m1-predict-loop",
+      "learn": "learn/07-for-loops.md"
+    },
+    {
+      "activity": "m1-order-countdown",
+      "learn": "learn/08-while-loops.md"
+    },
+    {
+      "activity": "m1-square-function",
+      "learn": "learn/09-functions.md"
+    },
+    {
+      "activity": "m1-grade-calculator",
+      "story": {
+        "title": "The grade calculator",
+        "scenario": "Ms. Lakshmi has five subject marks for a student and wants the average and grade without a calculator.",
+        "context": "This uses all five building blocks at once: variables, input, a loop, a function and if / elif / else.",
+        "task": "Read five marks, then print the average and the grade."
+      }
+    },
+    {
+      "activity": "m1-report-step1",
+      "story": {
+        "title": "Start your Class Report",
+        "scenario": "Ms. Lakshmi liked the grade calculator. Now she wants a report for her whole class, so you start a project that grows in every module.\n\nStep 1 handles one student.",
+        "task": "Read a name and three marks, and print the name, average and grade on one line."
+      }
+    },
+    {
+      "activity": "m1-predict-break",
+      "learn": "learn/10-break-and-continue.md"
+    },
+    {
+      "activity": "m1-venv",
+      "learn": "learn/11-pip-and-venv.md"
+    }
+  ],
   "lesson_file": "lesson.md",
   "activities_file": "activities.json",
   "assessment_file": "assessment.json",
